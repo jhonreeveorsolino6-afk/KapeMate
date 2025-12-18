@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KapeMate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: #b87333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 999;
+        }
+
+        .top-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notif-btn {
+            font-size: 20px;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .notif-btn:hover {
+            background: #f2f2f2;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .menu {
+            position: fixed;
+            top: 60px;
+            right: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .menu a,
+        .menu button {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #4a2c1a;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .menu a:hover,
+        .menu button:hover {
+            background: #f8f1e7;
+        }
+
+        .menu.show {
+            display: flex;
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .notif-dropdown.show {
+            display: flex;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #4a2c1a;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-item.unread {
+            background: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .notif-item:hover {
+            background: #f8f1e7;
+        }
+
+        .notif-header {
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notif-empty {
+            text-align: center;
+            padding: 20px;
+            color: #7a624f;
+        }
+
+        .clear-notif-btn {
+            background: #c75454;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .clear-notif-btn:hover {
+            background: #b64848;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #c27a45;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+            width: 160px;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: center;
+            margin-top: 70px;
+        }
+
+        .banner img {
+            width: 95%;
+            border-radius: 10px;
+        }
+
+        .product-container {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #6b3a1d;
+            border-radius: 15px;
+            padding: 17px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .heart-btn,
+        .add-btn {
+            cursor: pointer;
+            font-size: 20px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            transition: 0.2s ease;
+        }
+
+        .heart-btn {
+            bottom: 70px;
+            right: 25px;
+            color: white;
+            background: #00000045;
+        }
+
+        .heart-active {
+            color: red !important;
+        }
+
+        .add-btn {
+            bottom: 10px;
+            right: 10px;
+            background: black;
+            color: white;
+        }
+
+        #cartBadge {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: red;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .product-card.clicked {
+            animation: clickEffect 0.3s forwards;
+        }
+
+        @keyframes clickEffect {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0px rgba(255, 255, 255, 0);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0px rgba(255, 255, 255, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div style="font-size:20px;font-weight:bold;">KapeMate</div>
+        <div class="nav-links">
+            <a href="page2.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html" style="position:relative;">Cart <span id="cartBadge"></span></a>
+            <a href="profile.html">Profile</a>
+        </div>
+        <div class="top-section">
+            <button class="notif-btn" aria-label="Notifications" style="position:relative;">🔔
+                <span id="notifBadge"
+                    style="position:absolute; top:-5px; right:-5px; background:red; color:white; border-radius:50%; width:18px; height:18px; font-size:12px; display:none; justify-content:center; align-items:center;"></span>
+            </button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search...">
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu">☰</button>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" id="menu">
+        <a href="profile.html" onclick="openEdit(); toggleMenu();"><i class="fas fa-user"></i> Account Details</a>
+        <a href="payment.html"><i class="fas fa-credit-card"></i> Payment Details</a>
+        <a href="notification.html"><i class="fas fa-bell"></i> Notification Settings</a>
+        <a href="orderhistory.html"><i class="fas fa-receipt"></i> Order History</a>
+        <a href="reward.html"><i class="fas fa-gift"></i> Rewards & Loyalty</a>
+        <a href="delivery.html"><i class="fas fa-location-dot"></i> Delivery Addresses</a>
+        <a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a>
+        <a href="aboutus.html"><i class="fas fa-circle-info"></i> About App</a>
+        <button onclick="logout()"><i class="fas fa-arrow-right-from-bracket"></i> Log Out</button>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">Notifications</div>
+        <div id="notifList"></div>
+        <button class="clear-notif-btn" onclick="clearNotifications()">Clear All</button>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner">
+        <img src="OIP (3).webp">
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="product-container">
+        <!-- BEST SELLER -->
+        <div class="product-title">BEST SELLER</div>
+        <div class="products">
+            <div class="product-card" data-name="Ice Caramel Macchiato" data-price="39" data-img="pr1.png"
+                data-link="product1.html">
+                <img src="pr1.png">
+                <div>Ice Caramel Macchiato</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Don Darko" data-price="39" data-img="pr2.png"
+                data-link="product2.html">
+                <img src="pr2.png">
+                <div>Don Darko</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Pure Matcha" data-price="39" data-img="pr3.png"
+                data-link="product3.html">
+                <img src="pr3.png">
+                <div>Pure Matcha</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Donya Berry" data-price="39" data-img="pr4.png"
+                data-link="product4.html">
+                <img src="pr4.png">
+                <div>Donya Berry</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+        </div>
+
+        <!-- DAILY MENU -->
+        <div class="product-title" style="margin-top:35px;">DAILY MENU</div>
+        <div class="products">
+            <div class="product-card" data-name="Matcha Berry" data-price="39" data-img="pr5.png"
+                data-link="product-matchaberry.html">
+                <img src="pr5.png">
+                <div>Matcha Berry</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Brown Spanish Latte" data-price="39" data-img="pr6.png"
+                data-link="product-brownspanish.html">
+                <img src="pr6.png">
+                <div>Brown Spanish Latte</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Oreo Coffee" data-price="39" data-img="pr7.png"
+                data-link="product-oreocoffee.html">
+                <img src="pr7.png">
+                <div>Oreo Coffee</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Black Forest" data-price="39" data-img="pr8.png"
+                data-link="product-blackforest.html">
+                <img src="pr8.png">
+                <div>Black Forest</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Ube Series" data-price="39" data-img="pr9.png"
+                data-link="product-ube.html">
+                <img src="pr9.png">
+                <div>Ube Series</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+        </div>
+
+        <!-- HOT DRINKS -->
+        <div class="product-title" style="margin-top:35px;">HOT DRINKS</div>
+        <div class="products">
+            <div class="product-card" data-name="Don Barako" data-price="39" data-img="pr10.png"
+                data-link="product-donbarako.html">
+                <img src="pr10.png">
+                <div>Don Barako</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Hot Caramel" data-price="39" data-img="pr11.png"
+                data-link="product-hotcaramel.html">
+                <img src="pr11.png">
+                <div>Hot Caramel</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+            <div class="product-card" data-name="Hot Darko" data-price="39" data-img="pr12.png"
+                data-link="product-hotdarko.html">
+                <img src="pr12.png">
+                <div>Hot Darko</div>
+                <div>₱ 39</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // NAV LINKS FADE
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                const url = link.href;
+                document.body.classList.add("fade-out");
+                setTimeout(() => window.location.href = url, 400);
+            });
+        });
+
+        // HEARTS
+        function initializeHearts() {
+            const favourites = JSON.parse(localStorage.getItem("favourites")) || [];
+            document.querySelectorAll(".product-card").forEach(card => {
+                const name = card.dataset.name;
+                const heart = card.querySelector(".heart-btn");
+                if (favourites.some(item => item.name === name)) heart.classList.add("heart-active");
+                heart.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const product = { name: card.dataset.name, price: card.dataset.price, img: card.dataset.img };
+                    heart.classList.toggle("heart-active");
+                    let fav = JSON.parse(localStorage.getItem("favourites")) || [];
+                    if (heart.classList.contains("heart-active")) { fav.push(product); }
+                    else { fav = fav.filter(item => item.name !== product.name); }
+                    localStorage.setItem("favourites", JSON.stringify(fav));
+                });
+            });
+        }
+
+        // ADD TO CART
+        function initializeAddButtons() {
+            document.querySelectorAll(".add-btn").forEach(btn => {
+                const card = btn.closest(".product-card");
+                btn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                    const product = { name: card.dataset.name, price: card.dataset.price, img: card.dataset.img };
+                    if (!cart.some(item => item.name === product.name)) { cart.push(product); btn.style.backgroundColor = "green"; }
+                    else { cart = cart.filter(item => item.name !== product.name); btn.style.backgroundColor = "black"; }
+                    localStorage.setItem("cart", JSON.stringify(cart));
+                    updateCartBadge();
+                });
+            });
+        }
+
+        // CARD CLICK NAV
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.addEventListener("click", e => {
+                if (e.target.classList.contains("heart-btn") || e.target.classList.contains("add-btn")) return;
+                card.classList.add("clicked");
+                setTimeout(() => card.classList.remove("clicked"), 300);
+                if (card.dataset.link) window.location.href = card.dataset.link;
+            });
+        });
+
+        // SEARCH
+        const searchInput = document.getElementById("searchInput");
+        const products = document.querySelectorAll(".product-card");
+        searchInput.addEventListener("keyup", () => {
+            const term = searchInput.value.toLowerCase();
+            products.forEach(product => { product.style.display = product.dataset.name.toLowerCase().includes(term) ? "block" : "none"; });
+        });
+
+        // CART BADGE
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const badge = document.getElementById("cartBadge");
+            if (cart.length > 0) { badge.style.display = "flex"; badge.textContent = cart.length; }
+            else { badge.style.display = "none"; }
+        }
+
+        // NOTIFICATIONS
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notifDropdown');
+            const menu = document.getElementById('menu');
+            const menuBtn = document.querySelector('.menu-btn');
+            const notifBtn = document.querySelector('.notif-btn');
+            if (menu && menu.classList.contains('show')) { menu.classList.remove('show'); menu.setAttribute('aria-hidden', 'true'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); }
+            const isShown = dropdown.classList.toggle('show');
+            notifBtn.setAttribute('aria-expanded', isShown);
+            if (isShown) { renderNotifications(); }
+        }
+
+        function renderNotifications() {
+            const notifList = document.getElementById('notifList');
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            if (notifications.length === 0) { notifList.innerHTML = '<div class="notif-empty">No notifications</div>'; return; }
+            notifList.innerHTML = '';
+            notifications.forEach(notif => {
+                const div = document.createElement('div');
+                div.classList.add('notif-item');
+                if (!notif.read) div.classList.add('unread');
+                div.setAttribute('data-id', notif.id);
+                div.textContent = notif.message;
+                div.addEventListener('click', () => markAsRead(notif.id));
+                notifList.appendChild(div);
+            });
+        }
+
+        function markAsRead(id) {
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            const notif = notifications.find(n => n.id === id);
+            if (notif) { notif.read = true; localStorage.setItem('notifications', JSON.stringify(notifications)); renderNotifications(); updateBadge(); }
+        }
+
+        function clearNotifications() { localStorage.removeItem('notifications'); renderNotifications(); updateBadge(); }
+
+        function updateBadge() {
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notifBadge');
+            if (unreadCount > 0) { badge.style.display = 'flex'; badge.textContent = unreadCount > 9 ? '9+' : unreadCount; }
+            else { badge.style.display = 'none'; }
+        }
+
+        document.querySelector('.notif-btn').addEventListener('click', toggleNotifications);
+        document.addEventListener('click', e => {
+            const dropdown = document.getElementById('notifDropdown');
+            const notifBtn = document.querySelector('.notif-btn');
+            if (!dropdown.contains(e.target) && !notifBtn.contains(e.target)) {
+                if (dropdown.classList.contains('show')) { dropdown.classList.remove('show'); notifBtn.setAttribute('aria-expanded', 'false'); }
+            }
+        });
+
+        // MENU TOGGLE
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            const menuBtn = document.querySelector('.menu-btn');
+            const notifDropdown = document.getElementById('notifDropdown');
+            if (notifDropdown.classList.contains('show')) { notifDropdown.classList.remove('show'); document.querySelector('.notif-btn').setAttribute('aria-expanded', 'false'); }
+            const isShown = menu.classList.toggle('show');
+            menuBtn.setAttribute('aria-expanded', isShown);
+        }
+
+        // INIT
+        updateBadge();
+        initializeHearts();
+        initializeAddButtons();
+        updateCartBadge();
+
+        // ADD NOTIFICATION FUNCTION
+        function addNotification(message, pointsEarned) {
+            let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            const newNotif = { id: Date.now(), message: message, read: false };
+            notifications.unshift(newNotif);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateBadge();
+            if (pointsEarned) {
+                let currentPoints = parseInt(localStorage.getItem('userPoints')) || 0;
+                currentPoints += pointsEarned;
+                localStorage.setItem('userPoints', currentPoints);
+            }
+        }
+
+        // EXAMPLE: addNotification("You earned 50 points for your first purchase!", 50);
+    </script>
+</body>
+
+</html>

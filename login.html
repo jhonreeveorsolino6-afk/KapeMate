@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: #b87333 url('download (2).png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .top-logo {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .top-logo img {
+            width: 120px;
+        }
+
+        .top-logo h2 {
+            color: #4a1f00;
+            margin-top: -15%;
+            font-size: 13px;
+        }
+
+        .container {
+            width: 600px;
+            height: 340px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons a {
+            width: 100px;
+            padding: 5px 0;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            border: 2px solid #4a1f00;
+            background: #f7cca6;
+            color: #4a1f00;
+            font-weight: bold;
+            transition: 0.3s ease-in-out;
+        }
+
+        .tab-buttons a.active {
+            background: #4a1f00;
+            color: white;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #a56b3a;
+            background: white;
+            color: black;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .login-btn {
+            width: 50%;
+            padding: 10px;
+            margin-left: 25%;
+            background: #4a1f00;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .signup-text a {
+            color: #4079db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-logo">
+        <img src="download.png" alt="KapeMate Logo">
+        <h2>KapeMate</h2>
+    </div>
+
+    <div class="container">
+        <div class="tab-buttons">
+            <a href="login.html" class="active">Login</a>
+            <a href="signup.html">Signup</a>
+        </div>
+
+        <form id="loginForm">
+            <label>Email or Username:</label>
+            <div class="input-box">
+                <input type="text" id="loginUser" placeholder="Type your email or username" required>
+            </div>
+            <label>Password:</label>
+            <div class="input-box">
+                <input type="password" id="loginPass" placeholder="Type your password" required>
+            </div>
+            <div class="options">
+                <label><input type="checkbox" id="rememberMe"> Remember me</label>
+                <a href="#" style="color:#4a1f00;">Forgot Password?</a>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <div class="signup-text">
+                Don’t have an account? <a href="signup.html">Sign Up</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        if (localStorage.getItem("loggedIn") === "true") {
+            window.location.href = "login.html";
+        }
+
+        if (localStorage.getItem("rememberUser")) {
+            document.getElementById("loginUser").value = localStorage.getItem("rememberUser");
+            document.getElementById("rememberMe").checked = true;
+        }
+
+        if (!localStorage.getItem("username")) {
+            localStorage.setItem("username", "testuser");
+            localStorage.setItem("password", "testpass");
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let user = document.getElementById("loginUser").value;
+            let pass = document.getElementById("loginPass").value;
+
+            let savedUser = localStorage.getItem("username");
+            let savedPass = localStorage.getItem("password");
+
+            if (user === savedUser && pass === savedPass) {
+                localStorage.setItem("loggedIn", "true");
+
+                if (document.getElementById("rememberMe").checked) {
+                    localStorage.setItem("rememberUser", user);
+                } else {
+                    localStorage.removeItem("rememberUser");
+                }
+
+                alert("Login successful!");
+                window.location.href = "account.html";
+            } else {
+                alert("Incorrect username or password.\nUse: testuser / testpass");
+            }
+        });
+    </script>
+</body>
+
+</html>

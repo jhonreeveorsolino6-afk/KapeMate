@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Address</title>
+    <style>
+        body {
+            background: #b87333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .address-container {
+            width: 70%;
+            margin: 30px auto;
+            padding: 25px;
+            background: #c7aa99;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .address-container h2 {
+            font-size: 24px;
+            color: #5a3d1e;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #5a3d1e;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #8b5e34;
+        }
+
+        .address-card {
+            background: #fdf4e7;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #c9b18a;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #5a3d1e;
+        }
+
+        .address-card.default {
+            border: 2px solid #8b5e34;
+        }
+
+        .address-info h3 {
+            margin: 0 0 6px;
+        }
+
+        .address-info p {
+            margin: 2px 0;
+            font-size: 14px;
+        }
+
+        .address-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .default-badge {
+            background: #8b5e34;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .set-btn {
+            background: #3b7e3b;
+            color: #fff;
+            border: none;
+            padding: 7px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #d49b28;
+            color: #fff;
+            border: none;
+            padding: 7px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: #b54646;
+            color: #fff;
+            border: none;
+            padding: 7px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .set-btn:hover {
+            background: #2e5f2e;
+        }
+
+        .edit-btn:hover {
+            background: #b8851f;
+        }
+
+        .remove-btn:hover {
+            background: #8c3333;
+        }
+
+        .add-address h3 {
+            color: #8b5e34;
+            margin: 20px 0 10px;
+        }
+
+        .address-form .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .address-form label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #5a3d1e;
+        }
+
+        .address-form input {
+            padding: 10px;
+            border: 1px solid #c9b18a;
+            border-radius: 8px;
+            background: #fdf4e7;
+        }
+
+        .address-form input:focus {
+            outline: none;
+            border-color: #8b5e34;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            background: #8b5e34;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #6d4828;
+        }
+
+        /* Popup Edit Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 400px;
+            max-width: 90%;
+            color: #5a3d1e;
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+        }
+
+        .modal-content .input-group {
+            margin-bottom: 12px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #c9b18a;
+            border-radius: 6px;
+        }
+
+        .modal-content .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-content button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .modal-save {
+            background: #3b7e3b;
+            color: white;
+        }
+
+        .modal-cancel {
+            background: #b54646;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .address-container {
+                width: 92%;
+                padding: 18px;
+            }
+
+            .address-container h2 {
+                text-align: center;
+                font-size: 20px;
+            }
+
+            .address-card {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .address-actions {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .set-btn,
+            .edit-btn,
+            .remove-btn {
+                flex: 1;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="address-container">
+        <h2>Delivery Addresses</h2>
+
+        <!-- Back Button -->
+        <a href="profile.html" class="back-btn">⬅ Back</a>
+
+        <div class="address-list"></div>
+
+        <section class="add-address">
+            <h3>Add New Address</h3>
+            <form class="address-form">
+                <div class="input-group">
+                    <label>Label (Home, Work, School)</label>
+                    <input type="text" name="label" placeholder="Home" required>
+                </div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Juan Dela Cruz" required>
+                </div>
+                <div class="input-group">
+                    <label>Complete Address</label>
+                    <input type="text" name="address" placeholder="Street, Barangay, City" required>
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="text" name="phone" placeholder="09XX-XXX-XXXX" required>
+                </div>
+                <button type="submit" class="save-btn">DONE</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3>Edit Address</h3>
+            <div class="input-group">
+                <label>Label</label>
+                <input type="text" id="editLabel">
+            </div>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="editName">
+            </div>
+            <div class="input-group">
+                <label>Complete Address</label>
+                <input type="text" id="editAddress">
+            </div>
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="text" id="editPhone">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-save">Save</button>
+                <button class="modal-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const addressList = document.querySelector('.address-list');
+        const form = document.querySelector('.address-form');
+        const editModal = document.getElementById('editModal');
+        const editLabel = document.getElementById('editLabel');
+        const editName = document.getElementById('editName');
+        const editAddress = document.getElementById('editAddress');
+        const editPhone = document.getElementById('editPhone');
+        let currentEditCard = null;
+
+        function createAddressCard(label, name, address, phone, isDefault = false) {
+            const card = document.createElement('div');
+            card.className = 'address-card';
+            if (isDefault) card.classList.add('default');
+
+            card.innerHTML = `
+            <div class="address-info">
+                <h3>${label}</h3>
+                <p>${name}</p>
+                <p>${address}</p>
+                <p>${phone}</p>
+            </div>
+            <div class="address-actions">
+                ${isDefault ? '<span class="default-badge">Default</span>' : '<button class="set-btn">Set as Default</button>'}
+                <button class="edit-btn">Edit</button>
+                <button class="remove-btn">Remove</button>
+            </div>
+        `;
+
+            const info = card.querySelector('.address-info');
+
+            const defaultBadge = card.querySelector('.default-badge');
+            if (defaultBadge) {
+                defaultBadge.addEventListener('click', () => {
+                    card.classList.remove('default');
+                    defaultBadge.remove();
+                    const setBtn = document.createElement('button');
+                    setBtn.className = 'set-btn';
+                    setBtn.innerText = 'Set as Default';
+                    card.querySelector('.address-actions').prepend(setBtn);
+                    setBtn.addEventListener('click', () => setAsDefault(card, setBtn));
+                });
+            }
+
+            card.querySelector('.remove-btn').addEventListener('click', () => card.remove());
+
+            const setBtn = card.querySelector('.set-btn');
+            if (setBtn) setBtn.addEventListener('click', () => setAsDefault(card, setBtn));
+
+            card.querySelector('.edit-btn').addEventListener('click', () => {
+                currentEditCard = card;
+                editLabel.value = info.children[0].innerText;
+                editName.value = info.children[1].innerText;
+                editAddress.value = info.children[2].innerText;
+                editPhone.value = info.children[3].innerText;
+                editModal.style.display = 'flex';
+            });
+
+            return card;
+        }
+
+        function setAsDefault(card, btn) {
+            document.querySelectorAll('.address-card').forEach(c => c.classList.remove('default'));
+            document.querySelectorAll('.default-badge').forEach(b => b.remove());
+
+            card.classList.add('default');
+            btn.remove();
+            const badge = document.createElement('span');
+            badge.className = 'default-badge';
+            badge.innerText = 'Default';
+            card.querySelector('.address-actions').prepend(badge);
+
+            badge.addEventListener('click', () => {
+                card.classList.remove('default');
+                badge.remove();
+                const setBtn = document.createElement('button');
+                setBtn.className = 'set-btn';
+                setBtn.innerText = 'Set as Default';
+                card.querySelector('.address-actions').prepend(setBtn);
+                setBtn.addEventListener('click', () => setAsDefault(card, setBtn));
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newCard = createAddressCard(form.label.value, form.name.value, form.address.value, form.phone.value);
+            addressList.appendChild(newCard);
+            form.reset();
+        });
+
+        editModal.querySelector('.modal-save').addEventListener('click', () => {
+            const info = currentEditCard.querySelector('.address-info');
+            info.children[0].innerText = editLabel.value;
+            info.children[1].innerText = editName.value;
+            info.children[2].innerText = editAddress.value;
+            info.children[3].innerText = editPhone.value;
+            editModal.style.display = 'none';
+        });
+
+        editModal.querySelector('.modal-cancel').addEventListener('click', () => {
+            editModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', e => {
+            if (e.target === editModal) editModal.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

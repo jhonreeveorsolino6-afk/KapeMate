@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KapeMate - Cart</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #b87333;
+            color: #fff;
+            animation: fadeIn 0.6s ease-in-out;
+            padding-bottom: 70px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 999;
+        }
+
+        .top-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notif-btn {
+            font-size: 20px;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .notif-btn:hover {
+            background: #f2f2f2;
+        }
+
+        /* Style for the menu button */
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Style for the menu */
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .menu a,
+        .menu button {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #4a2c1a;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .menu a:hover,
+        .menu button:hover {
+            background: #f8f1e7;
+        }
+
+        .menu.show {
+            display: flex;
+        }
+
+        /* Notification dropdown */
+        .notif-dropdown {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .notif-dropdown.show {
+            display: flex;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #4a2c1a;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-item.unread {
+            background: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .notif-item:hover {
+            background: #f8f1e7;
+        }
+
+        .notif-header {
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notif-empty {
+            text-align: center;
+            padding: 20px;
+            color: #7a624f;
+        }
+
+        .clear-notif-btn {
+            background: #c75454;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .clear-notif-btn:hover {
+            background: #b64848;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #c27a45;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 2px solid #6b3a1d;
+            width: 160px;
+        }
+
+        .cart-container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 80px auto 0 auto;
+        }
+
+        .cart-title {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: -20px;
+            font-weight: bold;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: #8e4c22;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            opacity: 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cart-item.removing {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .cart-item input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #fff;
+            margin-right: 20px;
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+
+        .item-info p {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .item-actions button {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .remove {
+            background: red !important;
+            color: white !important;
+        }
+
+        .heart-btn {
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 5px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .heart-active {
+            color: red;
+            animation: heartPop 0.3s forwards;
+        }
+
+        @keyframes heartPop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.4);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        button:active {
+            transform: scale(0.9);
+        }
+
+        .total-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 96%;
+            background: #6b3a1d;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .total-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .place-order-btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            background: #c27a45;
+            color: #fff;
+            transition: transform 0.2s ease;
+        }
+
+        #cartBadge {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: red;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #notifBadge {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: red;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            background: #6b3a1d;
+            padding: 5px 10px;
+            border-radius: 10px;
+            gap: 10px;
+        }
+
+        .qty-box button {
+            background: #8e4c22;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .qty-box .qty {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div style="font-size:20px;font-weight:bold;">KapeMate</div>
+
+        <div class="nav-links">
+            <a href="page3.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+
+            <a href="cart.html" style="position:relative;">
+                Cart
+                <span id="cartBadge"></span>
+            </a>
+
+            <a href="profile.html">Profile</a>
+        </div>
+
+        <div class="top-section">
+            <div class="notif-btn" style="position: relative;">
+                🔔
+                <span id="notifBadge"></span>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search...">
+            </div>
+            <!-- Menu button -->
+            <button class="menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu">☰</button>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" id="menu">
+        <a href="profile.html" onclick="openEdit(); toggleMenu();"><i class="fas fa-user"></i> Account Details</a>
+        <a href="payment.html"><i class="fas fa-credit-card"></i> Payment Details</a>
+        <a href="notification.html"><i class="fas fa-bell"></i> Notification Settings</a>
+        <a href="orderhistory.html"><i class="fas fa-receipt"></i> Order History</a>
+        <a href="reward.html"><i class="fas fa-gift"></i> Rewards & Loyalty</a>
+        <a href="delivery.html"><i class="fas fa-location-dot"></i> Delivery Addresses</a>
+        <a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a>
+        <a href="aboutus.html"><i class="fas fa-circle-info"></i> About App</a>
+        <button onclick="logout()"><i class="fas fa-arrow-right-from-bracket"></i> Log Out</button>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">Notifications</div>
+        <div id="notifList"></div>
+        <button class="clear-notif-btn" onclick="clearNotifications()">Clear All</button>
+    </div>
+
+    <!-- Menu -->
+    <div class="menu" id="menu">
+        <a href="page3.html">Home</a>
+        <a href="favourite.html">Favourite</a>
+        <a href="cart.html">Cart</a>
+        <a href="profile.html">Profile</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="cart-container" id="cartContainer"></div>
+
+    <div class="total-container">
+        <div class="total-info">
+            Selected: <span id="selectedCount">0</span>
+        </div>
+        <div class="total-info">
+            Total: ₱<span id="totalPrice">0</span>
+            <button class="place-order-btn" id="placeOrderBtn">Place Order</button>
+        </div>
+    </div>
+
+    <script>
+        const cartContainer = document.getElementById('cartContainer');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const selectedCountEl = document.getElementById('selectedCount');
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+        function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
+        function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+        function getFavourites() { return JSON.parse(localStorage.getItem('favourites')) || []; }
+        function saveFavourites(favs) { localStorage.setItem('favourites', JSON.stringify(favs)); }
+
+        function renderCart() {
+            cartContainer.innerHTML = `
+    <div class="cart-title">Your Cart</div>
+    <div style="text-align:center; font-size:14px; opacity:0.85; margin-bottom:20px;">
+        Add to cart the coffee you want
+    </div>
+`;
+
+            const cart = getCart();
+            const favourites = getFavourites();
+
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.setAttribute('data-name', item.name);
+                div.setAttribute('data-price', item.price);
+                div.setAttribute('data-img', item.img);
+
+                const heartClass = favourites.some(f => f.name === item.name) ? 'heart-active' : '';
+
+                div.innerHTML = `
+                <input type="checkbox" class="select-item">
+                <img src="${item.img}" alt="${item.name}">
+                <div class="item-info">
+                    <h3>${item.name}</h3>
+                    <p>₱ ${item.price}</p>
+                </div>
+
+                <div class="item-actions">
+                    <div class="heart-btn ${heartClass}">♡</div>
+
+                    <div class="qty-box">
+                        <button class="minus">−</button>
+                        <span class="qty">1</span>
+                        <button class="plus">+</button>
+                    </div>
+
+                    <button class="remove">Remove</button>
+                </div>
+                `;
+                cartContainer.appendChild(div);
+            });
+
+            initializeActions();
+            calculateTotal();
+        }
+
+        function initializeActions() {
+            document.querySelectorAll(".heart-btn").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const card = btn.closest(".cart-item");
+                    const product = {
+                        name: card.dataset.name,
+                        price: card.dataset.price,
+                        img: card.dataset.img
+                    };
+
+                    let favourites = getFavourites();
+                    if (btn.classList.contains("heart-active")) {
+                        favourites = favourites.filter(f => f.name !== product.name);
+                    } else {
+                        favourites.push(product);
+                    }
+                    saveFavourites(favourites);
+                    btn.classList.toggle("heart-active");
+                });
+            });
+
+            document.querySelectorAll(".remove").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const itemDiv = btn.closest('.cart-item');
+                    const name = itemDiv.dataset.name;
+
+                    let cart = getCart().filter(i => i.name !== name);
+                    saveCart(cart);
+
+                    itemDiv.classList.add('removing');
+                    setTimeout(() => {
+                        itemDiv.remove();
+                        calculateTotal();
+                        updateCartBadge();
+                    }, 300);
+                });
+            });
+
+            document.querySelectorAll(".cart-item").forEach(item => {
+                const minusBtn = item.querySelector(".minus");
+                const plusBtn = item.querySelector(".plus");
+                const qtyText = item.querySelector(".qty");
+
+                minusBtn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    let qty = parseInt(qtyText.textContent);
+                    if (qty > 1) qty--;
+                    qtyText.textContent = qty;
+                    calculateTotal();
+                });
+
+                plusBtn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    let qty = parseInt(qtyText.textContent);
+                    qty++;
+                    qtyText.textContent = qty;
+                    calculateTotal();
+                });
+
+                item.addEventListener("click", (e) => {
+                    if (
+                        e.target.classList.contains("minus") ||
+                        e.target.classList.contains("plus") ||
+                        e.target.classList.contains("remove") ||
+                        e.target.classList.contains("heart-btn")
+                    ) return;
+
+                    const checkbox = item.querySelector(".select-item");
+                    checkbox.checked = !checkbox.checked;
+                    calculateTotal();
+                });
+            });
+
+            document.querySelectorAll(".select-item").forEach(cb => {
+                cb.addEventListener("change", calculateTotal);
+            });
+        }
+
+        function calculateTotal() {
+            const selectedItems = document.querySelectorAll(".select-item:checked");
+            let total = 0;
+            selectedItems.forEach(item => {
+                const cartItem = item.closest(".cart-item");
+                const price = parseFloat(cartItem.dataset.price);
+                const qty = parseInt(cartItem.querySelector(".qty").textContent);
+                total += price * qty;
+            });
+
+            totalPriceEl.textContent = total;
+            selectedCountEl.textContent = selectedItems.length;
+        }
+
+        placeOrderBtn.addEventListener("click", () => {
+            const selectedItems = document.querySelectorAll(".select-item:checked");
+
+            if (selectedItems.length === 0) {
+                alert("Please select items first!");
+                return;
+            }
+
+            // Create array of selected products with quantity
+            const cartItems = [];
+            selectedItems.forEach(item => {
+                const cartItem = item.closest(".cart-item");
+                const product = {
+                    name: cartItem.dataset.name,
+                    price: parseFloat(cartItem.dataset.price),
+                    qty: parseInt(cartItem.querySelector(".qty").textContent),
+                    img: cartItem.dataset.img
+                };
+                cartItems.push(product);
+            });
+
+            // Save selected items to localStorage for checkout
+            localStorage.setItem("cart", JSON.stringify(cartItems));
+
+            // Redirect to checkout page
+            window.location.href = "place.html";
+        });
+
+
+        renderCart();
+
+        function updateCartBadge() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let badge = document.getElementById("cartBadge");
+
+            if (cart.length > 0) {
+                badge.style.display = "flex";
+                badge.textContent = cart.length;
+            } else {
+                badge.style.display = "none";
+            }
+        }
+
+        // Notification functions
+        function toggleNotifications() {
+            var dropdown = document.getElementById('notifDropdown');
+            var menu = document.getElementById('menu');
+            var menuBtn = document.querySelector('.menu-btn');
+            var notifBtn = document.querySelector('.notif-btn');
+
+            // Close menu if open and exists
+            if (menu && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+                menu.setAttribute('aria-hidden', 'true');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            // Toggle notifications
+            var isShown = dropdown.classList.toggle('show');
+            notifBtn.setAttribute('aria-expanded', isShown);
+
+            if (isShown) {
+                renderNotifications();
+            }
+        }
+
+        function renderNotifications() {
+            var notifList = document.getElementById('notifList');
+            var notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            var unreadCount = 0;
+
+            notifList.innerHTML = '';
+
+            if (notifications.length === 0) {
+                notifList.innerHTML = '<div class="notif-empty">No notifications</div>';
+            } else {
+                notifications.forEach((notif, index) => {
+                    var item = document.createElement('div');
+                    item.className = 'notif-item' + (notif.read ? '' : ' unread');
+                    item.textContent = notif.message;
+                    item.onclick = function () {
+                        markAsRead(index);
+                    };
+                    notifList.appendChild(item);
+                    if (!notif.read) unreadCount++;
+                });
+            }
+
+            updateNotifBadge(unreadCount);
+        }
+
+        function markAsRead(index) {
+            var notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            if (notifications[index]) {
+                notifications[index].read = true;
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                renderNotifications();
+            }
+        }
+
+        function clearNotifications() {
+            localStorage.removeItem('notifications');
+            renderNotifications();
+        }
+
+        function updateNotifBadge(count) {
+            var badge = document.getElementById('notifBadge');
+            if (count > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = count;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Menu functions
+        function toggleMenu() {
+            var menu = document.getElementById('menu');
+            var dropdown = document.getElementById('notifDropdown');
+            var menuBtn = document.querySelector('.menu-btn');
+            var notifBtn = document.querySelector('.notif-btn');
+
+            // Close notifications if open and exists
+            if (dropdown && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                dropdown.setAttribute('aria-hidden', 'true');
+                if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            // Toggle menu
+            var isShown = menu.classList.toggle('show');
+            menuBtn.setAttribute('aria-expanded', isShown);
+        }
+
+        function logout() {
+            // Clear user session or localStorage
+            localStorage.clear();
+            // Redirect to login page or home
+            window.location.href = 'page1.html'; // Assuming page1.html is the login page
+        }
+
+        // Add event listener for notification button
+        document.querySelector('.notif-btn').addEventListener('click', toggleNotifications);
+
+        updateCartBadge();
+        updateNotifBadge(0); // Initialize notification badge
+    </script>
+</body>
+
+</html>

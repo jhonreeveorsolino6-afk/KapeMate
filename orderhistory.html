@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate - All Orders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #b87333;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .orders-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: #5a3d1e;
+            white-space: pre-line;
+        }
+
+        .orders-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .delete-btn,
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5a3d1e;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            color: #b54646;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orders-container" id="ordersContainer">
+        <h2>All Your Orders</h2>
+        <p id="no-orders-message">No orders placed yet.</p>
+    </div>
+
+    <span class="delete-btn" id="deleteAllBtn">🗑 Delete All Orders</span>
+    <a href="profile.html" class="back-link">Back to Menu</a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ordersContainer = document.getElementById('ordersContainer');
+            const noOrdersMessage = document.getElementById('no-orders-message');
+            const deleteAllBtn = document.getElementById('deleteAllBtn');
+
+            function renderAllOrders() {
+                const orders = JSON.parse(localStorage.getItem("orderHistory")) || [];
+
+                if (orders.length === 0) {
+                    noOrdersMessage.style.display = 'block';
+                    deleteAllBtn.style.display = 'none';
+                } else {
+                    noOrdersMessage.style.display = 'none';
+                    deleteAllBtn.style.display = 'block';
+
+                    // Combine all orders into a single container
+                    let allOrdersText = '';
+                    orders.forEach((order, index) => {
+                        let itemsText = '';
+                        let totalPrice = 0;
+
+                        if (order.items && order.items.length > 0) {
+                            order.items.forEach(item => {
+                                const qty = item.qty || 1;
+                                itemsText += `${item.name} x${qty}\n`;
+                                totalPrice += item.price * qty;
+                            });
+                        }
+
+                        const location = order.location || 'N/A';
+                        const orderType = order.orderType || 'N/A';
+                        const paymentMethod = order.paymentMethod || 'N/A';
+                        const status = order.status || 'preparing';
+
+                        allOrdersText += `
+Order #${index + 1}
+Items:
+${itemsText}
+Total: ₱${totalPrice}
+Location: ${location}
+Order Type: ${orderType}
+Payment Method: ${paymentMethod}
+Status: ${status}
+------------------------
+`;
+                    });
+
+                    ordersContainer.innerHTML = `<h2>All Your Orders</h2><pre>${allOrdersText}</pre>`;
+                }
+            }
+
+            deleteAllBtn.addEventListener('click', () => {
+                if (confirm("Are you sure you want to delete all your orders?")) {
+                    localStorage.removeItem("orderHistory");
+                    renderAllOrders();
+                }
+            });
+
+            renderAllOrders();
+        });
+    </script>
+
+</body>
+
+</html>

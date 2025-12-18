@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards & Loyalty</title>
+    <link rel="stylesheet" href="rewards.css">
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #BD7938;
+        margin: 0;
+        padding: 0;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: #fff3e6;
+        border: 1px solid #d1a36a;
+        padding: 8px 14px;
+        border-radius: 8px;
+        color: #8b5a2b;
+        cursor: pointer;
+    }
+
+    .rewards-container {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    /* Titles */
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    /* Points Card */
+    .points-card {
+        background: #ffffff;
+        padding: 18px;
+        border-radius: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .points-number {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #ddd;
+        border-radius: 20px;
+        margin: 10px 0;
+    }
+
+    .progress-fill {
+        height: 10px;
+        background: #5c3d2e;
+        /* Coffee color */
+        border-radius: 20px;
+    }
+
+    .progress-label {
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Reward Items */
+    .reward-item {
+        background: #ffffff;
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .reward-info h4 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .reward-info p {
+        margin: 0;
+        font-size: 13px;
+        color: #666;
+    }
+
+    .claim-btn {
+        background: #5c3d2e;
+        color: white;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .disabled {
+        background: #c7c7c7;
+        color: #666;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    /* Tiers */
+    .tier-card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    .tier-card.locked {
+        opacity: 0.6;
+    }
+
+    .locked-badge {
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        background: #b83a3a;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    /* History */
+    .history-item {
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .history-item span {
+        font-weight: bold;
+        color: #5c3d2e;
+    }
+
+    /* Mobile Friendly */
+    @media (max-width: 600px) {
+        .points-number {
+            font-size: 28px;
+        }
+
+        .reward-item,
+        .tier-card,
+        .history-item {
+            padding: 13px;
+        }
+
+        .claim-btn,
+        .disabled {
+            padding: 9px 12px;
+            font-size: 13px;
+        }
+    }
+
+    /* To Do List */
+    .todo-list {
+        margin-top: 20px;
+    }
+
+    .todo-item {
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+
+    .todo-item input[type="checkbox"] {
+        margin-right: 10px;
+    }
+</style>
+
+<body>
+
+    <a href="profile.html"><button class="back-btn" onclick="goBack()">← Back</button></a>
+
+    <div class="rewards-container">
+
+        <h2>Rewards & Loyalty</h2>
+
+        <!-- Current Points -->
+        <div class="points-card">
+            <h3>Your Points</h3>
+            <div class="points-number">0 pts</div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <p class="progress-label">0% to next reward (400 pts)</p>
+        </div>
+
+        <!-- Rewards You Can Claim -->
+        <h3 class="section-title">Claim Rewards</h3>
+
+        <div class="reward-item">
+            <div class="reward-info">
+                <h4>Free Medium Coffee</h4>
+                <p>300 pts required</p>
+            </div>
+            <button class="disabled">Not Enough Points</button>
+        </div>
+
+        <div class="reward-item">
+            <div class="reward-info">
+                <h4>Buy 1 Get 1 (Iced Latte)</h4>
+                <p>450 pts required</p>
+            </div>
+            <button class="disabled">Not Enough Points</button>
+        </div>
+
+        <div class="reward-item">
+            <div class="reward-info">
+                <h4>₱50 Off Voucher</h4>
+                <p>350 pts required</p>
+            </div>
+            <button class="disabled">Not Enough Points</button>
+        </div>
+
+        <!-- Tier Levels -->
+        <h3 class="section-title">Membership Tier</h3>
+
+        <div class="tier-card">
+            <h4>Silver Tier</h4>
+            <p>You earn 1× points per order</p>
+        </div>
+
+        <div class="tier-card locked">
+            <h4>Gold Tier</h4>
+            <p>Earn 1.5× points + birthday reward</p>
+            <span class="locked-badge">Locked</span>
+        </div>
+
+        <!-- Points History -->
+        <h3 class="section-title">Points History</h3>
+        <p>No points earned yet.</p>
+
+        <!-- To Do List -->
+        <h3 class="section-title">How to Earn Points</h3>
+        <div class="todo-list">
+            <div class="todo-item">
+                <input type="checkbox" id="todo1">
+                <label for="todo1">Make your first purchase (+100 points)</label>
+            </div>
+            <div class="todo-item">
+                <input type="checkbox" id="todo2">
+                <label for="todo2">Refer a friend (+50 points)</label>
+            </div>
+            <div class="todo-item">
+                <input type="checkbox" id="todo3">
+                <label for="todo3">Complete your profile (+20 points)</label>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dynamic Points Script -->
+    <script>
+        // Get references to points elements
+        const pointsNumber = document.querySelector('.points-number');
+        const progressFill = document.querySelector('.progress-fill');
+        const progressLabel = document.querySelector('.progress-label');
+
+        // Load points from localStorage or start at 0
+        let points = parseInt(localStorage.getItem('userPoints')) || 0;
+
+        // Function to update display
+        function updatePointsDisplay() {
+            pointsNumber.textContent = points + ' pts';
+            const nextRewardPoints = 400;
+            let progressPercent = Math.min((points / nextRewardPoints) * 100, 100);
+            progressFill.style.width = progressPercent + '%';
+            progressLabel.textContent = `${Math.floor(progressPercent)}% to next reward (${nextRewardPoints} pts)`;
+        }
+
+        // Function to add points (call whenever user gets points)
+        function addPoints(newPoints) {
+            points += newPoints;
+            localStorage.setItem('userPoints', points);
+            updatePointsDisplay();
+        }
+
+        // Initialize display
+        updatePointsDisplay();
+
+        // Example: call this whenever a notification gives points
+        // addPoints(50);
+    </script>
+
+</body>
+
+</html>

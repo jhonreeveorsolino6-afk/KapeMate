@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate Rewards & Loyalty</title>
+    <style>
+body {
+    background-color: #BD7938;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #5a3d1e;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.back-button:hover {
+    background: #3e2914;
+}
+
+.rewards-container {
+    width: 70%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: white;
+}
+
+.rewards-container h2 {
+    color: #5a3d1e;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.rewards-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.points-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.points-display h3 {
+    color: #8b5e34;
+    font-size: 24px;
+}
+
+.points-display p {
+    color: #5a3d1e;
+    font-size: 16px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section h3 {
+    color: #8b5e34;
+    margin-bottom: 15px;
+}
+
+.reward-card {
+    border: 1px solid #c9b18a;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reward-card h4 {
+    color: #5a3d1e;
+    margin: 0;
+}
+
+.reward-card p {
+    color: #777;
+    margin: 5px 0;
+}
+
+.reward-btn {
+    background: #8b5e34;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reward-btn:hover {
+    background: #5a3d1e;
+}
+
+.earn-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.earn-card {
+    border: 1px solid #c9b18a;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+}
+
+.earn-card h4 {
+    color: #8b5e34;
+    margin-bottom: 6px;
+}
+
+.earn-card p {
+    color: #5a3d1e;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .rewards-container {
+        width: 92%;
+        padding: 18px;
+    }
+
+    .earn-points {
+        grid-template-columns: 1fr;
+    }
+
+    .rewards-container h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+<body>
+<a href="dashboard.html" class="back-button">← Back</a>
+<div class="rewards-container">
+
+    <!-- HEADER -->
+    <h2>Rewards & Loyalty Program</h2>
+    <p class="rewards-subtitle">
+        Earn points with every purchase and redeem them for exclusive rewards!
+    </p>
+
+    <!-- CURRENT POINTS -->
+    <div class="points-display">
+        <h3>🎉 Your Current Points: 0</h3>
+        <p>Start ordering to earn your first points!</p>
+    </div>
+
+    <!-- AVAILABLE REWARDS -->
+    <div class="section">
+        <h3>Available Rewards</h3>
+        <div class="reward-card">
+            <div>
+                <h4>Free Coffee</h4>
+                <p>Redeem 100 points for a free coffee of your choice.</p>
+            </div>
+            <button class="reward-btn">Redeem (100 pts)</button>
+        </div>
+        <div class="reward-card">
+            <div>
+                <h4>10% Discount</h4>
+                <p>Get 10% off your next order with 50 points.</p>
+            </div>
+            <button class="reward-btn">Redeem (50 pts)</button>
+        </div>
+        <div class="reward-card">
+            <div>
+                <h4>Exclusive Merchandise</h4>
+                <p>Unlock special KapeMate items with 200 points.</p>
+            </div>
+            <button class="reward-btn">Redeem (200 pts)</button>
+        </div>
+    </div>
+
+    <!-- HOW TO EARN POINTS -->
+    <div class="section">
+        <h3>How to Earn Points</h3>
+        <div class="earn-points">
+            <div class="earn-card">
+                <h4>🛒 Place an Order</h4>
+                <p>Earn 10 points per ₱100 spent.</p>
+            </div>
+            <div class="earn-card">
+                <h4>📱 Refer a Friend</h4>
+                <p>Get 50 points when your friend signs up and orders.</p>
+            </div>
+            <div class="earn-card">
+                <h4>🎂 Birthday Bonus</h4>
+                <p>Receive 100 bonus points on your birthday.</p>
+            </div>
+            <div class="earn-card">
+                <h4>⭐ Leave a Review</h4>
+                <p>Earn 5 points for each review you write.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

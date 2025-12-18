@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Message to Notification Demo</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #b87333;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Notification Box */
+        .notification {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffcc00;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Message → Notification</h2>
+
+        <div class="input-box">
+            <input type="text" id="userMessage" placeholder="Type message here...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let text = document.getElementById("userMessage").value;
+            let box = document.getElementById("notification");
+
+            if (text.trim() === "") return;
+
+            box.innerText = text;
+            box.style.display = "block";
+
+            // Optional: Clear input after sending
+            document.getElementById("userMessage").value = "";
+        }
+    </script>
+
+</body>
+
+</html>

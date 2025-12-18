@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate – Don Darko</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #b87333;
+            color: white;
+            padding-bottom: 90px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 10;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 3px 6px;
+            border-radius: 50%;
+            display: none;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            padding-top: 37px;
+        }
+
+        .left-panel {
+            padding: 20px 40px;
+        }
+
+        .big-box {
+            background: #592208;
+            border-bottom-left-radius: 100px;
+            border-bottom-right-radius: 100px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            height: 320px;
+        }
+
+        .product-title {
+            font-size: 40px;
+            font-weight: bold;
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .title-don {
+            color: #CFB5A6;
+            font-weight: 900;
+        }
+
+        .title-darko {
+            color: #191416;
+            font-weight: 900;
+        }
+
+        .big-img {
+            width: 500px;
+            height: 350px;
+            margin-top: 20px;
+        }
+
+        .price-row {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 25px;
+        }
+
+        .qty-box button {
+            background: #6b3a1d;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .details-box {
+            margin-top: 25px;
+            background: #8d4421;
+            padding: 12px;
+            border-radius: 5px;
+            color: black;
+        }
+
+        .right-panel {
+            padding: 30px;
+        }
+
+        .addons-title {
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .addon-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .addon-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #8d4421;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .addon-box button {
+            background: #6b3a1d;
+            border: none;
+            padding: 5px 13px;
+            font-size: 20px;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 90%;
+            height: 150px;
+            border: none;
+            border-radius: 10px;
+            background: #8d4421;
+            padding: 15px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .send-btn {
+            margin-top: 10px;
+            background: #a0522d;
+            border: none;
+            padding: 10px 18px;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            float: right;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 98%;
+            background: #6b3a1d;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-btn {
+            background: #a0522d;
+            border: none;
+            padding: 12px 18px;
+            color: white;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .notif-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notif-btn {
+            font-size: 20px;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .notif-btn:hover {
+            background: #f2f2f2;
+        }
+
+        /* Notification dropdown */
+        .notif-dropdown {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .notif-dropdown.show {
+            display: flex;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #4a2c1a;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-item.unread {
+            background: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .notif-item:hover {
+            background: #f8f1e7;
+        }
+
+        .notif-header {
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notif-empty {
+            text-align: center;
+            padding: 20px;
+            color: #7a624f;
+        }
+
+        .clear-notif-btn {
+            background: #c75454;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .clear-notif-btn:hover {
+            background: #b64848;
+        }
+    </style>
+</head>
+
+<body class="fade-in">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div style="font-size:24px;font-weight:bold;">KapeMate</div>
+        <div class="nav-links">
+            <a href="page3.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html">Cart <span id="cartCount" class="cart-badge">0</span></a>
+            <a href="#">Profile</a>
+        </div>
+        <div class="notif-bar">
+            <button class="notif-btn" aria-label="Notifications" style="position:relative;">🔔<span id="notifBadge" style="position:absolute; top:-5px; right:-5px; background:red; color:white; border-radius:50%; width:18px; height:18px; font-size:12px; display:none; justify-content:center; align-items:center;"></span></button>
+        </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">Notifications</div>
+        <div id="notifList"></div>
+        <button class="clear-notif-btn" onclick="clearNotifications()">Clear All</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <!-- LEFT -->
+        <div class="left-panel">
+            <div class="big-box">
+                <div class="product-title">
+                    <span class="title-don">Don</span>
+                    <span class="title-darko">Darko</span>
+                </div>
+                <img src="dondarko.png" class="big-img">
+            </div>
+
+            <div class="price-row">
+                <div id="totalPrice">₱ 39</div>
+                <div class="qty-box">
+                    <button id="minusQty">-</button>
+                    <span id="productQty">1</span>
+                    <button id="plusQty">+</button>
+                </div>
+            </div>
+
+            <div class="details-box">
+                <h3>Details</h3>
+                The “Don Darko” flavor at Don Macchiatos is a delightful fusion coffee and premium Belgian chocolate.
+                It is crafted with pure Belgian chocolate, offering a rich and indulgent taste experience. This flavor
+                is
+                perfect for those who enjoy a blend bitterness and sweetness, making it a favorite among chocolate
+                enthusiasts.
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-panel">
+            <div class="addons-title">Adds on</div>
+
+            <div class="addon-row">
+                <span>Ice</span>
+                <div class="addon-box">
+                    <button class="minus-addon" data-addon="ice">-</button>
+                    <span id="iceQty">1</span>
+                    <button class="plus-addon" data-addon="ice">+</button>
+                </div>
+            </div>
+
+            <div class="addon-row">
+                <span>Sugar</span>
+                <div class="addon-box">
+                    <button class="minus-addon" data-addon="sugar">-</button>
+                    <span id="sugarQty">0%</span>
+                    <button class="plus-addon" data-addon="sugar">+</button>
+                </div>
+            </div>
+
+            <div class="addon-row">
+                <span>Coffee</span>
+                <div class="addon-box">
+                    <button class="minus-addon" data-addon="coffee">-</button>
+                    <span id="coffeeQty">0%</span>
+                    <button class="plus-addon" data-addon="coffee">+</button>
+                </div>
+            </div>
+
+            <textarea id="message" placeholder="Message..."></textarea>
+            <button class="send-btn">Send</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="bottom-nav">
+        <div style="font-size:20px;font-weight:bold;">Total: <span id="bottomTotal">₱ 39</span></div>
+        <div>
+            <button id="addToCart" class="bottom-btn">Add to cart</button>
+            <button id="orderNow" class="bottom-btn">Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        // Initial values
+        let productQty = 1;
+        let productPrice = 39;
+        let iceQty = 1;
+        let sugarQty = 0;
+        let coffeeQty = 0;
+
+        const productQtySpan = document.getElementById('productQty');
+        const totalPriceSpan = document.getElementById('totalPrice');
+        const bottomTotalSpan = document.getElementById('bottomTotal');
+
+        const iceSpan = document.getElementById('iceQty');
+        const sugarSpan = document.getElementById('sugarQty');
+        const coffeeSpan = document.getElementById('coffeeQty');
+
+        const cartCount = document.getElementById('cartCount');
+
+        // Update totals
+        function updateTotal() {
+            const total = productQty * productPrice;
+            totalPriceSpan.textContent = `₱ ${total}`;
+            bottomTotalSpan.textContent = `₱ ${total}`;
+        }
+
+        // Quantity buttons
+        document.getElementById('plusQty').onclick = () => {
+            productQty++;
+            productQtySpan.textContent = productQty;
+            updateTotal();
+        };
+
+        document.getElementById('minusQty').onclick = () => {
+            if (productQty > 1) {
+                productQty--;
+                productQtySpan.textContent = productQty;
+                updateTotal();
+            }
+        };
+
+        // Addons buttons
+        document.querySelectorAll('.plus-addon').forEach(btn => {
+            btn.onclick = () => {
+                const addon = btn.dataset.addon;
+                if (addon === 'ice') iceQty++;
+                if (addon === 'sugar') sugarQty = Math.min(100, sugarQty + 10);
+                if (addon === 'coffee') coffeeQty = Math.min(100, coffeeQty + 10);
+                updateAddons();
+            }
+        });
+
+        document.querySelectorAll('.minus-addon').forEach(btn => {
+            btn.onclick = () => {
+                const addon = btn.dataset.addon;
+                if (addon === 'ice' && iceQty > 0) iceQty--;
+                if (addon === 'sugar' && sugarQty > 0) sugarQty -= 10;
+                if (addon === 'coffee' && coffeeQty > 0) coffeeQty -= 10;
+                updateAddons();
+            }
+        });
+
+        function updateAddons() {
+            iceSpan.textContent = iceQty;
+            sugarSpan.textContent = sugarQty + '%';
+            coffeeSpan.textContent = coffeeQty + '%';
+        }
+
+        // Add to cart
+        document.getElementById('addToCart').onclick = () => {
+            const message = document.getElementById('message').value;
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const product = {
+                name: 'Don Darko',
+                price: productPrice,
+                quantity: productQty,
+                ice: iceQty,
+                sugar: sugarQty,
+                coffee: coffeeQty,
+                message: message,
+                total: productQty * productPrice
+            };
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Added to cart!');
+        };
+
+        // Order now
+        document.getElementById('orderNow').onclick = () => {
+            document.getElementById('addToCart').click();
+            window.location.href = 'cart.html';
+        };
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cartCount.textContent = cart.length;
+            cartCount.style.display = cart.length ? 'inline-block' : 'none';
+        }
+
+        updateCartCount();
+        updateTotal();
+        updateAddons();
+
+        document.getElementById('orderNow').onclick = () => {
+            document.getElementById('addToCart').click();
+
+            // Add notification
+            let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            notifications.push({ id: Date.now(), message: 'Your order has been placed!', read: false });
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateBadge();
+
+            window.location.href = 'place.html'; // updated from cart.html
+        };
+
+        // Notification functions
+        function toggleNotifications() {
+            var dropdown = document.getElementById('notifDropdown');
+            var menu = document.getElementById('menu');
+            var menuBtn = document.querySelector('.menu-btn');
+            var notifBtn = document.querySelector('.notif-btn');
+
+            // Close menu if open and exists
+            if (menu && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+                menu.setAttribute('aria-hidden', 'true');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            // Toggle notifications
+            var isShown = dropdown.classList.toggle('show');
+            notifBtn.setAttribute('aria-expanded', isShown);
+
+            if (isShown) {
+                renderNotifications();
+            }
+        }
+
+        function renderNotifications() {
+            var notifList = document.getElementById('notifList');
+            var notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+
+            if (notifications.length === 0) {
+                notifList.innerHTML = '<div class="notif-empty">No notifications</div>';
+                return;
+            }
+
+            notifList.innerHTML = '';
+            notifications.forEach(notif => {
+                var div = document.createElement('div');
+                div.classList.add('notif-item');
+                if (notif.read) {
+                    div.classList.add('read');
+                } else {
+                    div.classList.add('unread');
+                }
+                div.setAttribute('data-id', notif.id);
+                div.textContent = notif.message;
+                div.addEventListener('click', function() {
+                    markAsRead(notif.id);
+                });
+                notifList.appendChild(div);
+            });
+        }
+
+        function markAsRead(id) {
+            var notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            var notif = notifications.find(n => n.id === id);
+            if (notif) {
+                notif.read = true;
+                localStorage.setItem('notifications', JSON.stringify(notifications));
+                renderNotifications();
+                updateBadge();
+            }
+        }
+
+        function clearNotifications() {
+            localStorage.removeItem('notifications');
+            renderNotifications();
+            updateBadge();
+        }
+
+        function updateBadge() {
+            var notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            var unreadCount = notifications.filter(n => !n.read).length;
+            var badge = document.getElementById('notifBadge');
+
+            if (unreadCount > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Event listeners
+        document.querySelector('.notif-btn').addEventListener('click', toggleNotifications);
+
+        // Close notifications when clicking outside
+        document.addEventListener('click', function (e) {
+            var dropdown = document.getElementById('notifDropdown');
+            var notifBtn = document.querySelector('.notif-btn');
+            if (!dropdown.contains(e.target) && !notifBtn.contains(e.target)) {
+                if (dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                    notifBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // Initialize badge on page load
+        updateBadge();
+
+    </script>
+
+</body>
+
+</html>

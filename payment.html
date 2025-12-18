@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Details</title>
+    <style>
+        body {
+            background: #b87333;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #fff3e6;
+            border: 1px solid #d1a36a;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: #8b5a2b;
+            cursor: pointer;
+        }
+
+        .payment-container {
+            width: 70%;
+            margin: 30px auto;
+            padding: 25px;
+            background: #8b5426;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-container h2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .payment-section {
+            margin-bottom: 25px;
+        }
+
+        .payment-section h3 {
+            color: #f9f9f9;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* Wallet items */
+        .wallet-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #93631f;
+            padding: 15px;
+            border: 1px solid #c9b18a;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .wallet-item small {
+            font-size: 13px;
+            color: #6d4828;
+        }
+
+        .remove-btn {
+            background: #b54646;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #8c3333;
+        }
+
+        /* Add Wallet Form */
+        .payment-form .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-form label {
+            font-weight: 600;
+            color: #5a3d1e;
+            margin-bottom: 5px;
+        }
+
+        .payment-form input,
+        .payment-form select {
+            padding: 10px;
+            border: 1px solid #c9b18a;
+            border-radius: 8px;
+            background: #fdf4e7;
+        }
+
+        .payment-form input:focus,
+        .payment-form select:focus {
+            outline: none;
+            border-color: #8b5e34;
+        }
+
+        /* Button */
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            background: #8b5e34;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #6d4828;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+
+            .payment-container {
+                width: 92%;
+                padding: 18px;
+            }
+
+            .payment-container h2 {
+                text-align: center;
+                font-size: 20px;
+            }
+
+            .wallet-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .remove-btn {
+                width: 100%;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .payment-form input,
+            .payment-form select {
+                font-size: 14px;
+                padding: 9px;
+            }
+
+            .save-btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="profile.html"><button class="back-btn">← Back</button></a>
+
+    <div class="payment-container">
+
+        <h2>Payment Details</h2>
+
+        <!-- Mobile Wallets Section -->
+        <section class="payment-section">
+            <h3>Mobile Wallets</h3>
+            <div id="wallet-list">
+                <!-- Wallets will appear here -->
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Add New Mobile Wallet -->
+        <section class="payment-section">
+            <h3>Add Mobile Wallet</h3>
+
+            <form class="payment-form" id="add-wallet-form">
+                <div class="input-group">
+                    <label for="wallet-type">Select Wallet Type</label>
+                    <select id="wallet-type">
+                        <option value="">Choose Wallet</option>
+                        <option value="GCash">GCash</option>
+                        <option value="Maya">Maya</option>
+
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="mobile-number">Registered Mobile Number</label>
+                    <input type="text" id="mobile-number" placeholder="09XX-XXX-XXXX">
+                </div>
+
+                <button type="submit" class="save-btn">Add Wallet</button>
+            </form>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const walletList = document.getElementById('wallet-list');
+            const addWalletForm = document.getElementById('add-wallet-form');
+
+            // Load wallets from localStorage or default
+            let wallets = JSON.parse(localStorage.getItem('wallets')) || [];
+
+            function renderWallets() {
+                walletList.innerHTML = '';
+                wallets.forEach((wallet, index) => {
+                    const walletItem = document.createElement('div');
+                    walletItem.classList.add('wallet-item');
+                    walletItem.innerHTML = `
+                        <div>
+                            <strong>${wallet.type}</strong><br>
+                            <small>${wallet.number}</small>
+                        </div>
+                        <button class="remove-btn" data-index="${index}">Remove</button>
+                    `;
+                    walletList.appendChild(walletItem);
+                });
+
+                // Remove wallet
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = e.target.dataset.index;
+                        wallets.splice(idx, 1);
+                        localStorage.setItem('wallets', JSON.stringify(wallets));
+                        renderWallets();
+                    });
+                });
+            }
+
+            renderWallets(); // initial render
+
+            addWalletForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const type = document.getElementById('wallet-type').value;
+                const number = document.getElementById('mobile-number').value.trim();
+
+                if (!type || !number) {
+                    alert('Please select a wallet type and enter your mobile number.');
+                    return;
+                }
+
+                wallets.push({ type, number });
+                localStorage.setItem('wallets', JSON.stringify(wallets));
+                renderWallets();
+
+                // Clear form
+                document.getElementById('wallet-type').value = '';
+                document.getElementById('mobile-number').value = '';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

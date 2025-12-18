@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>KapeMate</title>
+    <style>
+        body {
+            background: #b87333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 999;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav-links a:hover {
+            color: #c27a45;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+            width: 160px;
+        }
+
+        .bottom-nav {
+            margin-top: -10px;
+            width: 100%;
+            background: #b87333;
+            padding: 15px 10px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 3px solid #5a2f16;
+            position: fixed;
+            top: 60px;
+            z-index: 998;
+        }
+
+        .bottom-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bottom-nav a {
+            padding: 10px 20px;
+            background: #5a2f16;
+            border-radius: 20px;
+            border: 2px solid black;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .bottom-nav a.active {
+            background: #eac89f;
+            color: black;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: center;
+            margin-top: 150px;
+        }
+
+        .banner img {
+            width: 95%;
+            max-height: 350px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .product-container {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #6b3a1d;
+            border-radius: 15px;
+            padding: 17px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .heart-btn,
+        .add-btn {
+            cursor: pointer;
+            font-size: 20px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .heart-btn {
+            bottom: 70px;
+            right: 25px;
+            background: #00000045;
+            color: white;
+        }
+
+        .heart-active {
+            color: red !important;
+        }
+
+        .add-btn {
+            bottom: 10px;
+            right: 10px;
+            background: black;
+            color: white;
+        }
+
+        #cartBadge {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: red;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div style="font-size:20px;font-weight:bold;">KapeMate</div>
+
+        <div class="nav-links">
+            <a href="page2.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html" style="position:relative;">
+                Cart <span id="cartBadge"></span>
+            </a>
+            <a href="#">Profile</a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="icon-btn">🔔</div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search...">
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="kapekada.html">Coffee Treats</a>
+        <a href="kapekada1.html">Special Kapekada Treats</a>
+        <a href="kapekada3.html">Non-Coffee Drinks for Kids</a>
+        <a href="kapekada4.html">Tea for Elders</a>
+        <a href="kapekada5.html" class="active">Fruit-Infused Drinks</a>
+    </div>
+
+    <div class="banner">
+        <img src="Screenshot 2025-12-14 112420.png">
+    </div>
+
+    <div class="product-container">
+        <div class="product-title">MENU</div>
+
+        <div class="products">
+
+            <div class="product-card" data-name="Raspberry Red Juice" data-price="85">
+                <img src="kapekadapic.png">
+                <div>Raspberry Red Juice</div>
+                <div>₱ 85</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+
+            <div class="product-card" data-name="Pink Represha Lemonade" data-price="85">
+                <img src="kapekadapic.png">
+                <div>Pink Represha Lemonade</div>
+                <div>₱ 85</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+
+            <div class="product-card" data-name="Blue Represha Lemonade" data-price="85">
+                <img src="kapekadapic.png">
+                <div>Blue Represha Lemonade</div>
+                <div>₱ 85</div>
+                <div class="heart-btn">♡</div>
+                <div class="add-btn">+</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function getProduct(card) {
+            return {
+                name: card.dataset.name,
+                price: card.dataset.price,
+                img: card.querySelector("img").src
+            };
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const badge = document.getElementById("cartBadge");
+            badge.style.display = cart.length ? "flex" : "none";
+            badge.textContent = cart.length;
+        }
+
+        const productCards = document.querySelectorAll(".product-card");
+        const searchInput = document.getElementById("searchInput");
+
+        productCards.forEach(card => {
+            const heart = card.querySelector(".heart-btn");
+            const addBtn = card.querySelector(".add-btn");
+            const product = getProduct(card);
+
+            let favs = JSON.parse(localStorage.getItem("favourites")) || [];
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (favs.some(i => i.name === product.name)) heart.classList.add("heart-active");
+            if (cart.some(i => i.name === product.name)) addBtn.style.background = "green";
+
+            heart.onclick = (e) => {
+                e.stopPropagation();
+                favs = JSON.parse(localStorage.getItem("favourites")) || [];
+
+                if (favs.some(i => i.name === product.name)) {
+                    favs = favs.filter(i => i.name !== product.name);
+                    heart.classList.remove("heart-active");
+                    window.location.href = "favourite.html"; // go to favourites page
+                } else {
+                    favs.push(product);
+                    heart.classList.add("heart-active");
+                }
+
+                localStorage.setItem("favourites", JSON.stringify(favs));
+            };
+
+            addBtn.onclick = (e) => {
+                e.stopPropagation();
+                cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+                if (cart.some(i => i.name === product.name)) {
+                    cart = cart.filter(i => i.name !== product.name);
+                    addBtn.style.background = "black";
+                } else {
+                    cart.push(product);
+                    addBtn.style.background = "green";
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartBadge();
+            };
+        });
+
+        // Search functionality
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase();
+            productCards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+
+        updateCartBadge();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate – Ice Caramel Machiattos</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #b87333;
+            color: white;
+            padding-bottom: 90px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            color: white;
+            z-index: 10;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .nav-links a:hover {
+            color: #c27a45;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 3px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: none;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            padding-top: 35px;
+        }
+
+        .left-panel {
+            padding: 20px 40px;
+        }
+
+        .big-box {
+            background: #592208;
+            border-bottom-left-radius: 100px;
+            border-bottom-right-radius: 100px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            height: 320px;
+        }
+
+        .product-title {
+            font-size: 40px;
+            font-weight: bold;
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Cappuccino text color */
+        .title-Cappuccino {
+            color: #8f470c;
+            /* coffee brown color */
+            font-weight: 900;
+        }
+
+        .big-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            margin-top: 15px;
+        }
+
+        .price-row {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 25px;
+            gap: 40px;
+        }
+
+        .qty-box button {
+            background: #6b3a1d;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .details-box {
+            margin-top: 25px;
+            background: #8d4421;
+            padding: 12px;
+            border-radius: 5px;
+            color: black;
+        }
+
+        .details-box h3 {
+            margin-top: 0;
+        }
+
+        .right-panel {
+            padding: 30px;
+        }
+
+        .addons-title {
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .addon-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .addon-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #8d4421;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .addon-box button {
+            background: #6b3a1d;
+            border: none;
+            padding: 5px 13px;
+            font-size: 20px;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .message-area {
+            margin-top: 25px;
+            position: relative;
+        }
+
+        textarea {
+            width: 90%;
+            height: 150px;
+            border: none;
+            border-radius: 10px;
+            background: #8d4421;
+            padding: 15px;
+            font-size: 16px;
+            color: white;
+            resize: none;
+            overflow-y: auto;
+        }
+
+        .send-btn {
+            margin-top: 10px;
+            background: #a0522d;
+            border: none;
+            padding: 10px 18px;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+        }
+
+        .send-btn:hover {
+            background: #8c401a;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 98%;
+            background: #6b3a1d;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-btn {
+            background: #a0522d;
+            border: none;
+            padding: 12px 18px;
+            color: white;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="fade-in">
+
+    <div class="navbar">
+        <div style="font-size:24px; font-weight:bold;">KapeMate</div>
+        <div class="nav-links">
+            <a href="kapekada.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html" class="cart-link">Cart <span id="cartCount" class="cart-badge">0</span></a>
+            <a href="#">Profile</a>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="big-box">
+                <div class="product-title">
+                    <span class="title-Cappuccino">Cappuccino</span>
+                </div>
+                <img src="don.png" class="big-img">
+            </div>
+            <div class="price-row">
+                <div>₱ <span id="price">39</span></div>
+                <div class="qty-box">
+                    <button onclick="updateQty(-1)">-</button>
+                    <span id="qty">1</span>
+                    <button onclick="updateQty(1)">+</button>
+                </div>
+            </div>
+            <div class="details-box">
+                <h3>Details</h3>
+                “Oreo Ice Milk Coffee is a rich and refreshing iced beverage made from smooth brewed coffee blended with
+                creamy milk and crushed Oreo cookies, creating a perfectly balanced drink that is sweet, chocolatey, and
+                delightfully crunchy, served over ice for a cool and indulgent coffee experience.”
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="addons-title">Adds on</div>
+            <div class="addon-row">
+                <span>Ice</span>
+                <div class="addon-box">
+                    <button onclick="updateAddon('ice', -1)">-</button>
+                    <span id="ice">1</span>
+                    <button onclick="updateAddon('ice', 1)">+</button>
+                </div>
+            </div>
+            <div class="addon-row">
+                <span>Sugar</span>
+                <div class="addon-box">
+                    <button onclick="updatePercent('sugar', -10)">-</button>
+                    <span id="sugar">0%</span>
+                    <button onclick="updatePercent('sugar', 10)">+</button>
+                </div>
+            </div>
+            <div class="addon-row">
+                <span>Coffee</span>
+                <div class="addon-box">
+                    <button onclick="updatePercent('coffee', -10)">-</button>
+                    <span id="coffee">0%</span>
+                    <button onclick="updatePercent('coffee', 10)">+</button>
+                </div>
+            </div>
+            <div class="message-area">
+                <textarea id="message" placeholder="Message..."></textarea>
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div style="font-size:20px;font-weight:bold;">Total: ₱ <span id="total">39</span></div>
+        <div>
+            <button class="bottom-btn" onclick="addToCart()">Add to cart</button>
+            <button class="bottom-btn" onclick="orderNow()">Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        const basePrice = 39;
+
+        function updateQty(change) {
+            const qtyEl = document.getElementById("qty");
+            let qty = parseInt(qtyEl.textContent) + change;
+            if (qty < 1) qty = 1;
+            qtyEl.textContent = qty;
+            updateTotal();
+        }
+
+        function updateAddon(id, change) {
+            const el = document.getElementById(id);
+            let value = parseInt(el.textContent) + change;
+            if (value < 0) value = 0;
+            el.textContent = value;
+        }
+
+        function updatePercent(id, change) {
+            const el = document.getElementById(id);
+            let value = parseInt(el.textContent) + change;
+            if (value < 0) value = 0;
+            if (value > 100) value = 100;
+            el.textContent = value + "%";
+        }
+
+        function updateTotal() {
+            const qty = parseInt(document.getElementById("qty").textContent);
+            document.getElementById("total").textContent = basePrice * qty;
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const badge = document.getElementById("cartCount");
+            if (cart.length > 0) {
+                badge.style.display = "inline-block";
+                badge.textContent = cart.length;
+            } else badge.style.display = "none";
+        }
+
+        function addToCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const product = {
+                name: "Ice Caramel Machiattos",
+                price: basePrice,
+                qty: parseInt(document.getElementById("qty").textContent),
+                addons: {
+                    ice: parseInt(document.getElementById("ice").textContent),
+                    sugar: document.getElementById("sugar").textContent,
+                    coffee: document.getElementById("coffee").textContent
+                },
+                message: document.getElementById("message").value,
+                img: "product2.png"
+            };
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartBadge();
+            alert("Added to cart!");
+        }
+
+        function orderNow() {
+            const product = {
+                name: "Ice Caramel Machiattos",
+                price: basePrice,
+                qty: parseInt(document.getElementById("qty").textContent),
+                addons: {
+                    ice: parseInt(document.getElementById("ice").textContent),
+                    sugar: document.getElementById("sugar").textContent,
+                    coffee: document.getElementById("coffee").textContent
+                },
+                message: document.getElementById("message").value,
+                img: "product2.png"
+            };
+            localStorage.setItem("cart", JSON.stringify([product]));
+            window.location.href = "place.html";
+        }
+
+        function sendMessage() {
+            const msg = document.getElementById("message").value.trim();
+            if (msg === "") alert("Please enter a message first.");
+            else {
+                alert("Message sent: " + msg);
+                document.getElementById("message").value = "";
+            }
+        }
+
+        document.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function (e) {
+                const href = this.getAttribute("href");
+                if (!href || href.startsWith("#")) return;
+                e.preventDefault();
+                document.body.classList.add("fade-out");
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 350);
+            });
+        });
+
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                document.body.classList.remove("fade-out");
+                document.body.classList.add("fade-in");
+            }
+        });
+
+        updateTotal();
+        updateCartBadge();
+    </script>
+
+</body>
+
+</html>

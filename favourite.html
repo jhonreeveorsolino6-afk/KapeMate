@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Favourite</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background: #b87333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1
+            }
+
+            to {
+                opacity: 0
+            }
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 999;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc7a;
+        }
+
+        .top-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: none;
+            width: 160px;
+        }
+
+        /* ================= MENU BUTTON ================= */
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ================= MENU PANEL ================= */
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .menu.show {
+            display: flex;
+        }
+
+        .menu a,
+        .menu button {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #4a2c1a;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .menu a:hover,
+        .menu button:hover {
+            background: #f8f1e7;
+        }
+
+        /* ================= NOTIFICATIONS ================= */
+        .notif-btn {
+            font-size: 20px;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notif-dropdown {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .notif-dropdown.show {
+            display: flex;
+        }
+
+        .notif-header {
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            color: #4a2c1a;
+        }
+
+        .notif-item {
+            padding: 10px;
+            color: #4a2c1a;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .notif-item.unread {
+            font-weight: bold;
+            background: #f0f8ff;
+        }
+
+        .notif-empty {
+            text-align: center;
+            padding: 20px;
+            color: #7a624f;
+        }
+
+        .clear-notif-btn {
+            background: #c75454;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        /* ================= FAVOURITES ================= */
+        .fav-container {
+            margin-top: 110px;
+            padding: 20px;
+        }
+
+        .fav-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-top: -50px;
+        }
+
+        .fav-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 0 40px;
+        }
+
+        .fav-card {
+            background: #6b3a1d;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            border: 2px solid #3b1e0f;
+        }
+
+        .fav-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: white;
+        }
+
+        .heart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: red;
+            font-size: 22px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .order-btn {
+            background: #ffcc7a;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: #ff4747;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #cartBadge {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: red;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <div class="navbar">
+        <div style="font-size:20px;font-weight:bold;">KapeMate</div>
+
+        <div class="nav-links">
+            <a href="page3.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html" style="position:relative;">
+                Cart <span id="cartBadge"></span>
+            </a>
+            <a href="profile.html">Profile</a>
+        </div>
+
+        <div class="top-section">
+            <button class="notif-btn" onclick="toggleNotifications()">🔔
+                <span id="notifBadge" style="position:absolute;top:-5px;right:-5px;background:red;color:white;
+                    border-radius:50%;width:18px;height:18px;font-size:12px;display:none;
+                    justify-content:center;align-items:center;"></span>
+            </button>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+            </div>
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </div>
+
+    <!-- ================= MENU ================= -->
+    <div class="menu" id="menu">
+        <a href="profile.html"><i class="fas fa-user"></i> Account Details</a>
+        <a href="payment.html"><i class="fas fa-credit-card"></i> Payment Details</a>
+        <a href="notification.html"><i class="fas fa-bell"></i> Notification Settings</a>
+        <a href="orderhistory.html"><i class="fas fa-receipt"></i> Order History</a>
+        <a href="reward.html"><i class="fas fa-gift"></i> Rewards & Loyalty</a>
+        <a href="delivery.html"><i class="fas fa-location-dot"></i> Delivery Addresses</a>
+        <a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a>
+        <a href="aboutus.html"><i class="fas fa-circle-info"></i> About App</a>
+        <button onclick="logout()"><i class="fas fa-arrow-right-from-bracket"></i> Log Out</button>
+    </div>
+
+    <!-- ================= NOTIFICATIONS ================= -->
+    <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">Notifications</div>
+        <div id="notifList"></div>
+        <button class="clear-notif-btn" onclick="clearNotifications()">Clear All</button>
+    </div>
+
+    <!-- ================= FAVOURITES ================= -->
+    <div class="fav-container">
+        <div class="fav-title">Favourite</div>
+        <div id="favList" class="fav-list"></div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("show");
+            document.getElementById("notifDropdown").classList.remove("show");
+        }
+
+        function toggleNotifications() {
+            document.getElementById("notifDropdown").classList.toggle("show");
+            document.getElementById("menu").classList.remove("show");
+            renderNotifications();
+        }
+
+        function renderNotifications() {
+            let list = document.getElementById("notifList");
+            let data = JSON.parse(localStorage.getItem("notifications")) || [];
+            list.innerHTML = data.length
+                ? data.map(n => `<div class="notif-item ${n.read ? '' : 'unread'}">${n.message}</div>`).join('')
+                : '<div class="notif-empty">No notifications</div>';
+        }
+
+        function clearNotifications() {
+            localStorage.removeItem("notifications");
+            renderNotifications();
+            updateBadge();
+        }
+
+        function updateBadge() {
+            let data = JSON.parse(localStorage.getItem("notifications")) || [];
+            let unread = data.filter(n => !n.read).length;
+            let badge = document.getElementById("notifBadge");
+            badge.style.display = unread ? "flex" : "none";
+            badge.textContent = unread;
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+
+        function updateCartBadge() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let badge = document.getElementById("cartBadge");
+            badge.style.display = cart.length ? "flex" : "none";
+            badge.textContent = cart.length;
+        }
+
+        function displayFavourites() {
+            let favs = JSON.parse(localStorage.getItem("favourites")) || [];
+            let list = document.getElementById("favList");
+
+            list.innerHTML = favs.length
+                ? ""
+                : "<p style='grid-column:1/-1; text-align:center; font-size:18px; margin-top:40px;'>No favourites yet ❤️</p>";
+
+            favs.forEach(item => {
+                list.innerHTML += `
+                <div class="fav-card">
+                    <div class="heart">♥</div>
+                    <img src="${item.img}">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>₱${item.price}</p>
+                        <div class="btn-container">
+                            <button class="order-btn" onclick="addToCart('${item.name}')">Add to Cart</button>
+                            <button class="remove-btn" onclick="removeItem('${item.name}')">Remove</button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+        }
+
+        function addToCart(name) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let favs = JSON.parse(localStorage.getItem("favourites")) || [];
+            let item = favs.find(i => i.name === name);
+            if (item && !cart.some(i => i.name === name)) {
+                cart.push(item);
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartBadge();
+            }
+        }
+
+        function removeItem(name) {
+            let favs = JSON.parse(localStorage.getItem("favourites")) || [];
+            favs = favs.filter(i => i.name !== name);
+            localStorage.setItem("favourites", JSON.stringify(favs));
+            displayFavourites();
+        }
+
+        displayFavourites();
+        updateCartBadge();
+        updateBadge();
+    </script>
+
+</body>
+
+</html>

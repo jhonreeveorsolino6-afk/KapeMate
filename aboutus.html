@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About App Page</title>
+
+    <style>
+        body {
+            background-color: #BD7938;
+        }
+
+        .about-container {
+            width: 70%;
+            margin: 40px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #fff3e6;
+            border: 1px solid #d1a36a;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: #8b5a2b;
+            cursor: pointer;
+        }
+
+
+        .about-container h2 {
+            text-align: center;
+            color: #5a3d1e;
+            margin-bottom: 20px;
+        }
+
+        .about-card {
+            background: #fdf4e7;
+            border: 1px solid #c9b18a;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .about-card h3 {
+            color: #8b5e34;
+            margin-bottom: 8px;
+        }
+
+        .about-card p,
+        .about-card li {
+            font-size: 14px;
+            color: #5a3d1e;
+            line-height: 1.6;
+        }
+
+        .about-card ul {
+            padding-left: 18px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+
+            .about-container {
+                width: 92%;
+                padding: 18px;
+            }
+
+            .about-container h2 {
+                font-size: 20px;
+            }
+
+            .about-card {
+                padding: 15px;
+            }
+
+            .about-card p,
+            .about-card li {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="profile.html"><button class="back-btn" onclick="goBack()">← Back</button></a>
+
+
+    <div class="about-container">
+
+        <h2>About KapeMate</h2>
+
+        <div class="about-card">
+            <h3>What is KapeMate?</h3>
+            <p>
+                KapeMate is a smart and user-friendly digital coffee ordering system designed for
+                small, university-based cafés. It allows students and customers to browse the menu,
+                place orders, make cashless payments, earn rewards, and track their order status
+                using their mobile devices.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Our Mission</h3>
+            <p>
+                Our mission is to make café ordering faster, easier, and more convenient by
+                providing a reliable digital solution that reduces long lines, minimizes errors,
+                and enhances customer satisfaction for both students and café staff.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Key Features</h3>
+            <ul>
+                <li>✔ Online Coffee</li>
+                <li>✔ Mobile Wallet Payments</li>
+                <li>✔ Order Tracking & History</li>
+                <li>✔ Rewards & Loyalty Points</li>
+                <li>✔ Delivery Address Management</li>
+                <li>✔ Push Notifications</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h3>App Information</h3>
+            <p><strong>App Name:</strong> KapeMate</p>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><strong>Developed By:</strong> BSIT Students</p>
+            <p><strong>Year:</strong> 2025</p>
+        </div>
+
+    </div>
+</body>

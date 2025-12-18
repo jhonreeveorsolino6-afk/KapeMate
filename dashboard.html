@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate Dashboard</title>
+    <style>
+        body {
+            background-color: #BD7938;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 25px;
+            border-radius: 0;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container h2 {
+            color: #ffffff;
+            margin-bottom: 6px;
+            text-align: center;
+            font-size: 36px;
+        }
+
+        .dashboard-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #cbc4c4;
+            margin-bottom: 25px;
+        }
+
+        /* NEW USER GRID */
+        .new-user-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .new-card {
+            border: 1px solid #c9b18a;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .new-card h3 {
+            font-size: 16px;
+            color: #8b5e34;
+            margin-bottom: 6px;
+        }
+
+        .new-card p {
+            font-size: 13px;
+            color: #5a3d1e;
+            margin-bottom: 12px;
+        }
+
+        /* BUTTONS */
+        .action-btn {
+            background: #5a3d1e;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .action-btn:hover {
+            background: #3e2914;
+        }
+
+        .reward-btn {
+            background: #8b5e34;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .reward-btn:hover {
+            background: #5a3d1e;
+        }
+
+        /* EMPTY STATE */
+        .dashboard-section h3 {
+            color: #8b5e34;
+            margin-bottom: 10px;
+        }
+
+        .empty-state {
+            background: #fff3e2;
+            border: 1px dashed #c9b18a;
+            border-radius: 12px;
+            padding: 200px;
+            text-align: center;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: #5a3d1e;
+            margin-bottom: 10px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+
+            .dashboard-container {
+                width: 92%;
+                padding: 18px;
+            }
+
+            .new-user-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-container h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- WELCOME -->
+        <h2>Welcome to KapeMate! ☕</h2>
+        <p class="dashboard-subtitle">
+            Welcome new user! Let's get you set up.
+        </p>
+
+        <!-- SETUP CARD -->
+        <div class="dashboard-section">
+            <h3>Get Started</h3>
+            <div class="empty-state">
+                <p>Choose an option to continue:</p>
+                <a href="addwallet.html"><button class="action-btn">Continue to Setup</button></a>
+                <br><br>
+                <a href="account.html"><button class="action-btn">Create Your Profile</button></a>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>KapeMate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body {
+            background: #b87333;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            animation: fadeIn 0.6s ease-in-out;
+            padding-top: 80px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #6b3a1d;
+            position: fixed;
+            top: 0;
+            width: 96%;
+            z-index: 999;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav-links a:hover {
+            color: #c27a45;
+        }
+
+        .notif-btn {
+            font-size: 20px;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 200px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .menu.show {
+            display: flex;
+        }
+
+        .menu a,
+        .menu button {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #4a2c1a;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .menu a:hover,
+        .menu button:hover {
+            background: #f8f1e7;
+        }
+
+        .profilePage {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+        }
+
+        .profile-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: -40px;
+        }
+
+        .profile-card {
+            display: flex;
+            gap: 30px;
+            background: #8b5426;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .profile-left {
+            width: 340px;
+            background: #6b3a1d;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-pic-wrapper {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #d9d9d9;
+            border: 4px solid black;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-pic-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #changePicBtn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            border-radius: 50%;
+            padding: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #changePicBtn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+
+        .edit-btn {
+            background: #a96a32;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 35px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile-right {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .profile-field {
+            margin-bottom: 15px;
+        }
+
+        .profile-field label {
+            font-size: 13px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .profile-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 20px;
+            border: none;
+            background: #a96a32;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .profile-row {
+            display: flex;
+            gap: 40px;
+        }
+
+        .field-image {
+            display: block;
+            height: 200px;
+            margin: 12px auto 0;
+            max-width: 200px;
+            opacity: 0.9;
+        }
+
+        #editModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #editModal .modal-content {
+            background: #6b3a1d;
+            padding: 25px;
+            border-radius: 20px;
+            width: 350px;
+            color: white;
+        }
+
+        #editModal input,
+        #editModal select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        #editModal h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #editModal .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #editModal button {
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            padding: 8px 25px;
+        }
+
+        #editModal .cancel-btn {
+            background: #ccc;
+            padding: 8px 20px;
+        }
+
+        #editModal .save-btn {
+            background: #a96a32;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div style="font-size:20px;font-weight:bold;">KapeMate</div>
+        <div class="nav-links">
+            <a href="page3.html">Home</a>
+            <a href="favourite.html">Favourite</a>
+            <a href="cart.html">Cart</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <button class="notif-btn">🔔</button>
+            <div class="search-box">
+                <input type="text" placeholder="Search..." />
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" id="menu">
+        <a href="#" onclick="openEdit(); toggleMenu();"><i class="fas fa-user"></i> Account Details</a>
+        <a href="payment.html"><i class="fas fa-credit-card"></i> Payment Details</a>
+        <a href="notification.html"><i class="fas fa-bell"></i> Notification Settings</a>
+        <a href="orderhistory.html"><i class="fas fa-receipt"></i> Order History</a>
+        <a href="reward.html"><i class="fas fa-gift"></i> Rewards & Loyalty</a>
+        <a href="delivery.html"><i class="fas fa-location-dot"></i> Delivery Addresses</a>
+        <a href="contact.html"><i class="fas fa-headset"></i> Contact Us</a>
+        <a href="aboutus.html"><i class="fas fa-circle-info"></i> About App</a>
+        <button onclick="logout()"><i class="fas fa-arrow-right-from-bracket"></i> Log Out</button>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="profilePage">
+        <div class="profile-title">Profile</div>
+        <div class="profile-card">
+            <div class="profile-left">
+                <div class="profile-pic-wrapper">
+                    <img id="profilePic" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                        alt="Profile Picture" />
+                    <button id="changePicBtn" title="Change Profile Picture"><i class="fas fa-camera"></i></button>
+                    <input type="file" id="profilePicInput" accept="image/*" style="display:none" />
+                </div>
+                <div class="profile-name" id="profileName">Name</div>
+                <div class="profile-email" id="profileEmail">Email</div>
+                <button class="edit-btn" onclick="openEdit()">Edit</button>
+            </div>
+            <div class="profile-right">
+                <div class="profile-field">
+                    <label>Location</label>
+                    <input type="text" id="locationField" readonly>
+                </div>
+                <div class="profile-row">
+                    <div class="profile-field" style="flex:1;">
+                        <label>Birth Date</label>
+                        <input type="text" id="birthDateField" readonly>
+                        <img src="don.png" class="field-image" alt="don">
+                    </div>
+                    <div class="profile-field" style="flex:1;">
+                        <label>Gender</label>
+                        <input type="text" id="genderField" readonly>
+                        <img src="kape.png" class="field-image" alt="kape">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="editModal">
+        <div class="modal-content">
+            <h3>Edit Profile</h3>
+            <label>Name</label>
+            <input id="editName">
+            <label>Email</label>
+            <input id="editEmail">
+            <label>Location</label>
+            <input id="editLocation">
+            <label>Birth Date</label>
+            <input type="date" id="editBirth">
+            <label>Gender</label>
+            <select id="editGender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeEdit()">Cancel</button>
+                <button class="save-btn" onclick="saveEdit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() { document.getElementById("menu").classList.toggle("show"); }
+        document.addEventListener("click", function (e) {
+            const menu = document.getElementById("menu");
+            const btn = document.querySelector(".menu-btn");
+            if (!menu.contains(e.target) && !btn.contains(e.target)) { menu.classList.remove("show"); }
+        });
+
+        function logout() { localStorage.clear(); window.location.href = "signup.html"; }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("profileName").textContent = localStorage.getItem("profileName") || "Name";
+            document.getElementById("profileEmail").textContent = localStorage.getItem("profileEmail") || "Email";
+            document.getElementById("birthDateField").value = localStorage.getItem("profileBirthDate") || "";
+            document.getElementById("genderField").value = localStorage.getItem("profileGender") || "";
+            document.getElementById("locationField").value = localStorage.getItem("profileLocation") || "";
+            const img = localStorage.getItem("profileImage");
+            if (img) document.getElementById("profilePic").src = img;
+        });
+
+        function openEdit() {
+            document.getElementById("editModal").style.display = "flex";
+            document.getElementById("editName").value = localStorage.getItem("profileName") || "";
+            document.getElementById("editEmail").value = localStorage.getItem("profileEmail") || "";
+            document.getElementById("editLocation").value = localStorage.getItem("profileLocation") || "";
+            document.getElementById("editBirth").value = localStorage.getItem("profileBirthDate") || "";
+            document.getElementById("editGender").value = localStorage.getItem("profileGender") || "";
+        }
+
+        function closeEdit() { document.getElementById("editModal").style.display = "none"; }
+
+        function saveEdit() {
+            localStorage.setItem("profileName", document.getElementById("editName").value);
+            localStorage.setItem("profileEmail", document.getElementById("editEmail").value);
+            localStorage.setItem("profileLocation", document.getElementById("editLocation").value);
+            localStorage.setItem("profileBirthDate", document.getElementById("editBirth").value);
+            localStorage.setItem("profileGender", document.getElementById("editGender").value);
+            location.reload();
+        }
+
+        const changePicBtn = document.getElementById('changePicBtn');
+        const profilePicInput = document.getElementById('profilePicInput');
+        const profilePic = document.getElementById('profilePic');
+
+        changePicBtn.addEventListener('click', () => profilePicInput.click());
+
+        profilePicInput.addEventListener('change', () => {
+            const file = profilePicInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    profilePic.src = e.target.result;
+                    localStorage.setItem('profileImage', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+
+</html>

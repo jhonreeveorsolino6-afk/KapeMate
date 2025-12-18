@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KapeMate Signup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: #b87333 url('download (2).png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 600px;
+            height: 360px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .top-logo {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .top-logo img {
+            width: 120px;
+        }
+
+        .top-logo h2 {
+            color: #4a1f00;
+            margin-top: -15%;
+            font-size: 13px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons a {
+            width: 100px;
+            padding: 5px 0;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            border: 2px solid #4a1f00;
+            background: #4a1f00;
+            color: #ffffff;
+            font-weight: bold;
+            transition: 0.3s ease-in-out;
+        }
+
+        .tab-buttons a.active {
+            background: #f7cca6;
+            color: #4a1f00;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ff7300;
+            background: white;
+            color: black;
+        }
+
+        .login-btn {
+            width: 50%;
+            padding: 5px;
+            margin-top: -50%;
+            margin-left: 25%;
+            background: #4a1f00;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            text-align: center;
+            transition: 0.3s ease-in-out;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .signup-text a {
+            color: #4079db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-logo">
+        <img src="download.png" alt="KapeMate Logo">
+        <h2>KapeMate</h2>
+    </div>
+
+    <div class="container">
+        <div class="tab-buttons">
+            <a href="login.html">Login</a>
+            <a href="signup.html" class="active">Signup</a>
+        </div>
+
+        <form id="signupform">
+            <label>Email or Username:</label>
+            <div class="input-box">
+                <input type="text" id="newUser" placeholder="Type your email or username" required>
+            </div>
+
+            <label>Password:</label>
+            <div class="input-box">
+                <input type="password" id="newPass" placeholder="Type your password" required>
+            </div>
+
+            <label>Confirm Password:</label>
+            <div class="input-box">
+                <input type="password" id="confirmPass" placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Signup</button>
+
+            <div class="signup-text">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("signupform").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let newUser = document.getElementById("newUser").value;
+            let newPass = document.getElementById("newPass").value;
+            let confirmPass = document.getElementById("confirmPass").value;
+
+            if (newPass !== confirmPass) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            localStorage.setItem("username", newUser);
+            localStorage.setItem("password", newPass);
+            localStorage.setItem("loggedIn", "false");
+
+            alert("Account created successfully! Please log in.");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+
+</html>

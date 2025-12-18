@@ -1,0 +1,3 @@
+- [x] Update logout function in profile.html to redirect to signup.html
+- [x] Update logout function in page2.html to redirect to signup.html
+- [x] Update logout function in cart.html to redirect to signup.html

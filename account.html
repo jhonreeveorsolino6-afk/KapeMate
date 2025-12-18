@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account - KapeMate</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #b87333 url('download (2).png') center/cover no-repeat;
+      color: #663300;
+    }
+
+    /* Back button */
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 8px 15px;
+      background-color: #fff3e6;
+      color: #8b5a2b;
+      border: 1px solid #d1a36a;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.5rem;
+      margin: 20px 0;
+      color: #663300;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto 50px;
+      background: rgba(122, 58, 12, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 50px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Profile image */
+    .profile-pic-wrapper {
+      width: min(40vw, 180px);
+      height: min(40vw, 180px);
+      min-width: 140px;
+      min-height: 140px;
+      margin: 0 auto 40px;
+      border-radius: 50%;
+      border: 5px solid #4b2300;
+      background: rgba(122, 58, 12, 0.7);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-pic-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .camera-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      background: #7a3a0c;
+      border-radius: 50%;
+      border: 2px solid #4b2300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .camera-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: #f3d1a6;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      font-size: 11px;
+      color: #f3d1a6;
+      display: block;
+      margin: 8px 0 4px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+    }
+
+    .side-by-side {
+      display: flex;
+      gap: 20px;
+    }
+
+    .side-by-side div {
+      flex: 1;
+    }
+
+    button {
+      margin: 30px auto 0;
+      width: 140px;
+      padding: 10px;
+      background: #4b2300;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+    }
+
+    button:hover {
+      background: #a97a50;
+    }
+
+    @media (max-width: 600px) {
+      .side-by-side {
+        flex-direction: column;
+      }
+
+      .container {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="javascript:history.back()" class="back-button">&larr; Back</a>
+
+  <h1>Set Up Account</h1>
+
+  <div class="container">
+
+    <div class="profile-pic-wrapper">
+      <img id="profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile">
+
+      <div class="camera-icon" onclick="document.getElementById('file-input').click()">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M20 5h-3.6l-1.7-1.7a1 1 0 0 0-.7-.3H9a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+      </div>
+
+      <input type="file" id="file-input" hidden accept="image/*" onchange="previewImage(event)">
+    </div>
+
+    <form id="createAccountForm">
+
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+
+      <div class="side-by-side">
+        <div>
+          <label for="birthDate">Birth Date</label>
+          <input id="birthDate" type="date" required>
+        </div>
+        <div>
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option disabled selected>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="location">Location</label>
+      <input id="location" type="text" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("profile-img").src = reader.result;
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    document.getElementById('createAccountForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Get values
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const birthDate = document.getElementById('birthDate').value;
+      const gender = document.getElementById('gender').value;
+      const location = document.getElementById('location').value.trim();
+      const profileImgSrc = document.getElementById('profile-img').src;
+
+      // Save to localStorage
+      localStorage.setItem('profileName', name);
+      localStorage.setItem('profileEmail', email);
+      localStorage.setItem('profileBirthDate', birthDate);
+      localStorage.setItem('profileGender', gender);
+      localStorage.setItem('profileLocation', location);
+
+      // Save image if changed from default
+      if (!profileImgSrc.includes('149071.png')) {
+        localStorage.setItem('profileImage', profileImgSrc);
+      } else {
+        localStorage.removeItem('profileImage');
+      }
+
+      // Redirect to profile page
+      window.location.href = 'page2.html';
+    });
+  </script>
+
+</body>
+
+</html>

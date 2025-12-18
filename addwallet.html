@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Mobile Wallet - KapeMate</title>
+    <style>
+body {
+    background-color: #BD7938;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #5a3d1e;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.back-button:hover {
+    background: #3e2914;
+}
+
+.wallet-container {
+    width: 70%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: white;
+}
+
+.wallet-container h2 {
+    color: #5a3d1e;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.wallet-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.wallet-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.wallet-card {
+    border: 1px solid #c9b18a;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.wallet-card:hover {
+    border-color: #8b5e34;
+}
+
+.wallet-card.selected {
+    border-color: #8b5e34;
+    background-color: #fff3e2;
+}
+
+.wallet-card h3 {
+    color: #8b5e34;
+    margin-bottom: 6px;
+}
+
+.wallet-card p {
+    color: #5a3d1e;
+    font-size: 14px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section h3 {
+    color: #8b5e34;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: #5a3d1e;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c9b18a;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #8b5e34;
+}
+
+.action-btn {
+    background: #5a3d1e;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.action-btn:hover {
+    background: #3e2914;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .wallet-container {
+        width: 92%;
+        padding: 18px;
+    }
+
+    .wallet-options {
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-container h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+<body>
+<a href="dashboard.html" class="back-button">← Back</a>
+<div class="wallet-container">
+
+    <!-- HEADER -->
+    <h2>Add Mobile Wallet</h2>
+    <p class="wallet-subtitle">
+        Connect your GCash or Maya account for faster and easier checkout.
+    </p>
+
+    <!-- WALLET OPTIONS -->
+    <div class="wallet-options">
+        <div class="wallet-card" onclick="selectWallet('gcash')">
+            <h3>💰 GCash</h3>
+            <p>Link your GCash account</p>
+        </div>
+        <div class="wallet-card" onclick="selectWallet('maya')">
+            <h3>💳 Maya</h3>
+            <p>Link your Maya account</p>
+        </div>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="form-section">
+        <h3>Enter Your Details</h3>
+        <form id="wallet-form">
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <button type="submit" class="action-btn">Link Wallet</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+let selectedWallet = '';
+
+function selectWallet(wallet) {
+    selectedWallet = wallet;
+    document.querySelectorAll('.wallet-card').forEach(card => card.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+}
+
+document.getElementById('wallet-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!selectedWallet) {
+        alert('Please select a wallet option.');
+        return;
+    }
+    // Here you would typically send the data to your backend
+    alert(`Wallet linked successfully! ${selectedWallet.toUpperCase()} account connected.`);
+    // Redirect back to dashboard or show success message
+    window.location.href = 'dashboard.html';
+});
+</script>
+</body>
+</html>
